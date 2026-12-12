@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger — Billing &amp; CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="auth" hidden>
+  <div class="auth-card">
+    <p class="auth-brand">Ledger<span>Billing &amp; CRM</span></p>
+    <h1 id="authTitle">Sign in</h1>
+    <form id="authForm" class="auth-form" novalidate>
+      <label>Email
+        <input id="authEmail" type="email" autocomplete="email" required>
+      </label>
+      <label>Password
+        <input id="authPassword" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
+      <p class="form-error" id="authError" role="alert"></p>
+    </form>
+  </div>
+  <p class="auth-demo" id="authDemo" hidden></p>
+</section>
+
+<div id="shell" hidden>
+  <aside class="rail">
+    <a class="brand" href="#/">Ledger<span>Billing &amp; CRM</span></a>
+    <nav>
+      <a href="#/" data-nav="dashboard">Dashboard</a>
+      <a href="#/customers" data-nav="customers">Customers</a>
+      <a href="#/invoices" data-nav="invoices">Invoices</a>
+      <a href="#/products" data-nav="products">Products</a>
+      <a href="#/stats" data-nav="stats">Statistics</a>
+    </nav>
+    <div class="rail-foot">
+      <p class="who" id="whoami"></p>
+      <button class="btn ghost" id="signOut" type="button">Sign out</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="customerDialog" aria-labelledby="customerDialogTitle">
+  <form id="customerForm" novalidate>
+    <div class="dialog-head">
+      <h2 id="customerDialogTitle">Add customer</h2>
+      <button class="btn ghost icon" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <label>Name
+      <input id="cName" maxlength="120" autocomplete="off" required>
+    </label>
+    <label>Phone
+      <input id="cPhone" maxlength="60" autocomplete="off">
+    </label>
+    <p class="form-error" id="customerError" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save customer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="productDialog" aria-labelledby="productDialogTitle">
+  <form id="productForm" novalidate>
+    <div class="dialog-head">
+      <h2 id="productDialogTitle">Add product</h2>
+      <button class="btn ghost icon" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <label>Name
+      <input id="pName" maxlength="120" autocomplete="off" required>
+    </label>
+    <label>Price
+      <input id="pPrice" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+    </label>
+    <p class="form-error" id="productError" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save product</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="logic.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
